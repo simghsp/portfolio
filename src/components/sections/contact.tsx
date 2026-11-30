@@ -16,7 +16,9 @@ import { submitContactForm } from "@/app/actions/contact";
 export function Contact() {
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState<
-    { state: "idle" } | { state: "success" } | { state: "error"; message: string }
+    | { state: "idle" }
+    | { state: "success" }
+    | { state: "error"; message: string; emailFallback: boolean }
   >({ state: "idle" });
 
   const {
@@ -36,7 +38,7 @@ export function Contact() {
       setStatus({ state: "success" });
       reset();
     } else {
-      setStatus({ state: "error", message: result.error });
+      setStatus({ state: "error", message: result.error, emailFallback: result.emailFallback ?? false });
     }
   }
 
@@ -148,9 +150,28 @@ export function Contact() {
                   </p>
                 ) : null}
                 {status.state === "error" ? (
-                  <p className="text-sm text-risk-high" role="alert">
-                    {status.message}
-                  </p>
+                  <div role="alert" className="text-sm">
+                    <p className="text-risk-high">{status.message}</p>
+                    {status.emailFallback ? (
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                        <span className="text-muted">Email me directly instead:</span>
+                        <a
+                          href={`mailto:${profile.email}?subject=${encodeURIComponent("Portfolio enquiry")}`}
+                          className="font-medium text-accent-strong underline underline-offset-4 hover:text-foreground"
+                        >
+                          {profile.email}
+                        </a>
+                        <button
+                          type="button"
+                          onClick={copyEmail}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border-strong px-3 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-foreground"
+                        >
+                          {copied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+                          {copied ? "Copied" : "Copy email"}
+                        </button>
+                      </div>
+                    ) : null}
+                  </div>
                 ) : null}
               </div>
             </form>

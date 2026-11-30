@@ -6,7 +6,9 @@ import { contactSchema, type ContactInput } from "@/lib/contact-schema";
 import { rateLimit } from "@/lib/rate-limit";
 import { profile } from "@/lib/data";
 
-export type ContactResult = { ok: true } | { ok: false; error: string };
+// `emailFallback` tells the form to offer a one-click email link instead of
+// leaving the visitor stuck when sending itself is the problem.
+export type ContactResult = { ok: true } | { ok: false; error: string; emailFallback?: boolean };
 
 export async function submitContactForm(input: ContactInput): Promise<ContactResult> {
   const parsed = contactSchema.safeParse(input);
@@ -37,7 +39,8 @@ export async function submitContactForm(input: ContactInput): Promise<ContactRes
     console.error("Contact form submitted but RESEND_API_KEY is not configured.");
     return {
       ok: false,
-      error: `The contact form isn't fully wired up yet — please email ${profile.email} directly.`,
+      error: "This form can't send messages right now.",
+      emailFallback: true,
     };
   }
 
@@ -54,7 +57,7 @@ export async function submitContactForm(input: ContactInput): Promise<ContactRes
 
   if (error) {
     console.error("Resend send failed:", error);
-    return { ok: false, error: "Failed to send. Please try emailing directly instead." };
+    return { ok: false, error: "Your message couldn't be sent.", emailFallback: true };
   }
 
   return { ok: true };
