@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Check, Copy, Loader2, Send } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Loader2, Send } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
@@ -177,47 +177,59 @@ export function Contact() {
             </form>
           </Reveal>
 
-          <Reveal delay={0.1} className="grid gap-4">
-            <div className="flex items-center gap-4 rounded-2xl border border-border bg-surface/60 p-5">
-              <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-strong text-accent">
-                <Send size={16} aria-hidden="true" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="mono truncate text-sm text-muted">{profile.email}</p>
-              </div>
-              <button
-                type="button"
-                onClick={copyEmail}
-                aria-label="Copy email address"
-                className="inline-flex shrink-0 items-center justify-center rounded-lg border border-border-strong p-2 text-muted transition-colors hover:border-accent/50 hover:text-accent"
-              >
-                {copied ? <Check size={15} /> : <Copy size={15} />}
-              </button>
-            </div>
-
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-4 rounded-2xl border border-border bg-surface/60 p-5 transition-colors hover:border-accent/30"
-            >
-              <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-strong text-accent">
-                <GithubIcon size={16} />
-              </div>
-              <p className="text-sm text-muted">github.com/{profile.githubUser}</p>
-            </a>
-
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-4 rounded-2xl border border-border bg-surface/60 p-5 transition-colors hover:border-accent/30"
-            >
-              <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-strong text-accent">
-                <LinkedinIcon size={16} />
-              </div>
-              <p className="text-sm text-muted">sapna-singh</p>
-            </a>
+          <Reveal delay={0.1} className="self-start">
+            <ul className="divide-y divide-border rounded-2xl border border-border bg-surface/60">
+              <li className="flex items-center gap-3 px-5 py-4">
+                <Send size={16} aria-hidden="true" className="shrink-0 text-accent" />
+                <div className="min-w-0 flex-1">
+                  <p className="mono text-[11px] uppercase tracking-wider text-muted-dim">Email</p>
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="block truncate text-sm text-foreground hover:text-accent-strong"
+                  >
+                    {profile.email}
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex shrink-0 items-center justify-center rounded-lg border border-border-strong p-2 text-muted transition-colors hover:border-accent/50 hover:text-accent"
+                >
+                  {copied ? <Check size={15} /> : <Copy size={15} />}
+                </button>
+              </li>
+              <li>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-3 px-5 py-4 transition-colors hover:bg-surface-hover"
+                >
+                  <LinkedinIcon size={16} className="shrink-0 text-accent" />
+                  <div className="min-w-0 flex-1">
+                    <p className="mono text-[11px] uppercase tracking-wider text-muted-dim">LinkedIn</p>
+                    <p className="truncate text-sm text-foreground">{profile.name}</p>
+                  </div>
+                  <ArrowUpRight size={15} aria-hidden="true" className="shrink-0 text-muted transition-colors group-hover:text-accent" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-3 px-5 py-4 transition-colors hover:bg-surface-hover"
+                >
+                  <GithubIcon size={16} className="shrink-0 text-accent" />
+                  <div className="min-w-0 flex-1">
+                    <p className="mono text-[11px] uppercase tracking-wider text-muted-dim">GitHub</p>
+                    <p className="truncate text-sm text-foreground">github.com/{profile.githubUser}</p>
+                  </div>
+                  <ArrowUpRight size={15} aria-hidden="true" className="shrink-0 text-muted transition-colors group-hover:text-accent" />
+                </a>
+              </li>
+            </ul>
           </Reveal>
         </div>
       </Container>
