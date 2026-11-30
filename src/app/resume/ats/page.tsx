@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Download, Layers } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { profile, experience, projects, securityLab, skills, learning, certificates } from "@/lib/data";
+import { profile, experience, projects, securityLab, skills, learning, certificates, earlierProjects } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Resume (ATS-friendly)",
@@ -108,6 +108,17 @@ export default function AtsResumePage() {
                       {bullet}
                     </li>
                   ))}
+                </ul>
+              </div>
+            ))}
+            {earlierProjects.map((ep) => (
+              <div key={ep.name}>
+                <h3 className="text-sm font-semibold text-foreground print:text-[#111318]">
+                  {ep.name} — {ep.kind} ({ep.dateRange})
+                </h3>
+                <p className="text-xs text-muted-dim print:text-[#555]">{ep.stack.join(", ")}</p>
+                <ul className="mt-1 list-none space-y-0.5">
+                  <li className="text-sm text-muted print:text-[#333]">- {ep.detail}</li>
                 </ul>
               </div>
             ))}

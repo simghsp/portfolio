@@ -5,7 +5,7 @@ import { PrintButton } from "@/components/print-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
-import { profile, experience, projects, securityLab, skills, learning, certificates } from "@/lib/data";
+import { profile, experience, projects, securityLab, skills, learning, certificates, earlierProjects } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -198,6 +198,17 @@ export default function ResumePage() {
                           </li>
                         ))}
                       </ul>
+                    </div>
+                  ))}
+                  {earlierProjects.map((ep) => (
+                    <div key={ep.name}>
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                        <h3 className="text-sm font-semibold text-foreground print:text-[#111318]">
+                          {ep.name} — {ep.kind}
+                        </h3>
+                        <span className="mono text-xs text-muted-dim print:text-[#666]">{ep.dateRange}</span>
+                      </div>
+                      <p className="mt-1 text-[13px] leading-relaxed text-muted print:text-[#333]">{ep.detail}</p>
                     </div>
                   ))}
                 </div>

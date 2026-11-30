@@ -1,5 +1,5 @@
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
-import { profile, experience, projects, securityLab, skills, learning, certificates } from "@/lib/data";
+import { profile, experience, projects, securityLab, skills, learning, certificates, earlierProjects } from "@/lib/data";
 
 // Deliberately plain — single column, one font, no tables, no side-by-side
 // layout. Optimized for ATS text-extraction, not visual polish (that's
@@ -79,6 +79,18 @@ export function AtsResumeDocument() {
                 <Text style={styles.bulletText}>{bullet}</Text>
               </View>
             ))}
+          </View>
+        ))}
+        {earlierProjects.map((ep) => (
+          <View key={ep.name}>
+            <Text style={styles.projectName}>
+              {ep.name} — {ep.kind} ({ep.dateRange})
+            </Text>
+            <Text style={styles.projectMeta}>{ep.stack.join(", ")}</Text>
+            <View style={styles.bulletRow}>
+              <Text style={styles.bulletMark}>-</Text>
+              <Text style={styles.bulletText}>{ep.detail}</Text>
+            </View>
           </View>
         ))}
 

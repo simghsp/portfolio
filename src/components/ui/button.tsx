@@ -13,7 +13,7 @@ const base =
 
 const variants: Record<NonNullable<CommonProps["variant"]>, string> = {
   primary:
-    "bg-accent text-white shadow-[0_0_0_1px_rgba(127,176,255,0.35)_inset] hover:bg-[#5294ff] hover:shadow-[0_8px_30px_-8px_rgba(59,130,255,0.7)]",
+    "bg-accent-button text-white shadow-[0_0_0_1px_rgba(127,176,255,0.3)_inset] hover:bg-accent-button-hover hover:shadow-[0_8px_30px_-8px_rgba(37,99,235,0.8)]",
   secondary:
     "bg-surface text-foreground border border-border-strong hover:border-accent/50 hover:bg-surface-hover",
   ghost: "bg-transparent text-muted hover:text-foreground hover:bg-surface",

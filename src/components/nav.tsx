@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { Menu, X, FileText } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { GithubIcon } from "@/components/icons";
+import { LinkedinIcon } from "@/components/icons";
 import { nav, profile } from "@/lib/data";
 
 export function Nav() {
@@ -88,9 +88,9 @@ export function Nav() {
             <FileText size={15} aria-hidden="true" />
             Resume
           </Button>
-          <Button href={profile.github} external variant="secondary" size="sm">
-            <GithubIcon size={15} />
-            GitHub
+          <Button href={profile.linkedin} external variant="secondary" size="sm">
+            <LinkedinIcon size={15} />
+            LinkedIn
           </Button>
         </div>
 
@@ -133,8 +133,8 @@ export function Nav() {
               <Button href="/resume" variant="secondary" size="sm" className="flex-1">
                 Resume
               </Button>
-              <Button href={profile.github} external variant="secondary" size="sm" className="flex-1">
-                GitHub
+              <Button href={profile.linkedin} external variant="secondary" size="sm" className="flex-1">
+                LinkedIn
               </Button>
             </div>
           </Container>

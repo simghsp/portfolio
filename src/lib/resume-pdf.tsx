@@ -1,5 +1,5 @@
 import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
-import { profile, experience, projects, securityLab, skills, learning, certificates } from "@/lib/data";
+import { profile, experience, projects, securityLab, skills, learning, certificates, earlierProjects } from "@/lib/data";
 
 // "Helvetica" is one of @react-pdf/renderer's built-in standard PDF fonts
 // (along with Times-Roman and Courier) — no font file or registration
@@ -148,6 +148,21 @@ export function ResumeDocument() {
                       <Text style={styles.bulletText}>{bullet}</Text>
                     </View>
                   ))}
+                </View>
+              ))}
+              {earlierProjects.map((ep) => (
+                <View key={ep.name} style={styles.projectBlock}>
+                  <View style={styles.projectHeaderRow}>
+                    <Text style={styles.projectName}>
+                      {ep.name} — {ep.kind}
+                    </Text>
+                    <Text style={styles.projectDate}>{ep.dateRange}</Text>
+                  </View>
+                  <Text style={styles.projectTech}>{ep.stack.join(" · ")}</Text>
+                  <View style={styles.bulletRow}>
+                    <Text style={styles.bulletMark}>•</Text>
+                    <Text style={styles.bulletText}>{ep.detail}</Text>
+                  </View>
                 </View>
               ))}
             </View>

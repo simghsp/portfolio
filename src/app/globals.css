@@ -9,10 +9,13 @@
   --border-strong: #26355c;
   --foreground: #eef2fb;
   --muted: #94a0bd;
-  --muted-dim: #5d6a8a;
+  --muted-dim: #7a86a6; /* ≥4.6:1 on every surface (WCAG AA) */
   --accent: #3b82ff;
   --accent-strong: #7fb0ff;
   --accent-soft: rgba(59, 130, 255, 0.12);
+  /* Filled buttons: white text on --accent is only 3.6:1, this is 5.2:1. */
+  --accent-button: #2563eb;
+  --accent-button-hover: #1d4ed8;
   --violet: #9c8cf5;
   --risk-low: #34d399;
   --risk-medium: #fbbf24;
@@ -33,6 +36,8 @@
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-button: var(--accent-button);
+  --color-accent-button-hover: var(--accent-button-hover);
   --color-violet: var(--violet);
   --color-risk-low: var(--risk-low);
   --color-risk-medium: var(--risk-medium);

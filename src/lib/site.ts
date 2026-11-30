@@ -3,9 +3,10 @@ export const siteUrl =
 
 export const siteConfig = {
   name: "Sapna Kumari",
-  title: "Sapna Kumari — Full-Stack Developer · Fintech & Secure Web Applications",
+  title: "Sapna Kumari — Junior Software Developer · React, Next.js · Fintech",
+  // Kept under ~155 characters so LinkedIn and Google show it without cutting it off.
   description:
-    "Portfolio of Sapna Kumari, a Junior Software Developer at Bharatron Technologies in Mumbai building fintech and payments products — a UPI payments admin panel and a bilingual fintech website — plus AegisFlow, a real API threat detection and SOC platform.",
+    "Junior Software Developer in Mumbai building fintech and production web apps with React, Next.js and TypeScript. CV, experience and projects.",
   keywords: [
     "Sapna Kumari",
     "Sapna Kumari developer",

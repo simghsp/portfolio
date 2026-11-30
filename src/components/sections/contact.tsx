@@ -56,8 +56,8 @@ export function Contact() {
         <Reveal>
           <SectionHeading
             kicker="Contact"
-            title="Have a project in mind? Let's talk."
-            description={`I read every message myself, and I'm open to select freelance or contract projects alongside my full-time role. Reach out about a project you're building, a technical question, or a full-stack/backend opportunity. Based in ${profile.location}.`}
+            title="Hiring for a frontend or full-stack role?"
+            description={`I read every message myself. Send me the role, the team and where it's based — or connect with me on LinkedIn. Based in ${profile.location}.`}
           />
         </Reveal>
 
@@ -124,7 +124,7 @@ export function Contact() {
                   id="message"
                   rows={5}
                   className="w-full resize-none rounded-lg border border-border-strong bg-background-elevated px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-dim focus-visible:border-accent"
-                  placeholder="What's the role or project you'd like to talk about?"
+                  placeholder="The role, the team, and anything else I should know."
                   {...register("message")}
                 />
                 {errors.message ? (

@@ -1,20 +1,26 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, CalendarDays, ShieldCheck } from "lucide-react";
+import { ArrowDown, Download, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { GithubIcon } from "@/components/icons";
-import { RequestTrace } from "@/components/request-trace";
-import { profile } from "@/lib/data";
+import { GithubIcon, LinkedinIcon } from "@/components/icons";
+import { experience, profile } from "@/lib/data";
 
-const coreTech = ["TypeScript", "React", "Node.js", "PostgreSQL", "JWT / RBAC", "API Security"];
+const currentRole = experience[0];
 
 const stats = (monthsOfExperience: number) => [
   { value: `${monthsOfExperience}+`, label: "Months professional experience" },
-  { value: "100", label: "Lighthouse a11y, best practices & SEO" },
-  { value: "287", label: "Unit tests on a UPI admin panel" },
-  { value: "6/6", label: "Critical & high auth findings fixed" },
+  { value: "100", label: "Lighthouse accessibility, best practices & SEO" },
+  { value: "287", label: "Unit tests on a UPI payments admin panel" },
+  { value: "40+", label: "Bilingual pages shipped (English / Hindi)" },
+];
+
+const glance = [
+  { label: "Focus", value: "Fintech & payments (UPI, AEPS, DMT, BBPS, Payin / Payout)" },
+  { label: "Frontend", value: "React, Next.js, TypeScript, Tailwind CSS, Ant Design" },
+  { label: "Backend", value: "Node.js, Express, REST APIs, Socket.IO, JWT / OTP auth" },
+  { label: "Quality", value: "Vitest, React Testing Library, Playwright, WCAG AA" },
 ];
 
 export function Hero({ monthsOfExperience }: { monthsOfExperience: number }) {
@@ -26,80 +32,111 @@ export function Hero({ monthsOfExperience }: { monthsOfExperience: number }) {
   });
 
   return (
-    <section className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28" aria-label="Introduction">
+    <section className="relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24" aria-label="Introduction">
       <Container>
         {/*
-          Eyebrow, heading, and intro paragraphs render immediately (no Framer
-          Motion fade-in) on purpose: the intro paragraph is this page's Largest
+          Name, headline and intro render immediately (no Framer Motion
+          fade-in) on purpose: the intro paragraph is this page's Largest
           Contentful Paint element, and animating it gated its paint behind
           hydration — measured at a ~2.5s render delay in Lighthouse. Only the
           secondary content below animates in.
         */}
-        <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+        <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
           <div className="min-w-0">
-            <p className="mono mb-7 inline-flex items-center gap-2 rounded-full border border-border-strong px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] text-muted">
-              <ShieldCheck size={12} className="text-accent" aria-hidden="true" />
-              Full-Stack Developer · Security-Conscious Engineering
+            <p className="mono mb-6 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] uppercase tracking-[0.18em] text-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+              {currentRole.title}
+              <span className="text-border-strong" aria-hidden="true">/</span>
+              <span className="inline-flex items-center gap-1">
+                <MapPin size={11} aria-hidden="true" />
+                {profile.location}
+              </span>
             </p>
 
-            <h1 className="display text-[2.6rem] font-extrabold leading-[0.98] text-foreground sm:text-6xl lg:text-[3.6rem] xl:text-[4rem]">
-              Full-Stack Developer building{" "}
-              <span className="relative whitespace-nowrap text-accent">
-                secure,
-                <svg
-                  className="absolute -bottom-1.5 left-0 h-2.5 w-full text-accent/50"
-                  viewBox="0 0 200 12"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path d="M2 9 C 50 2, 150 2, 198 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                </svg>
-              </span>{" "}
-              production-ready web applications.
+            <h1 className="display text-5xl font-extrabold leading-[0.95] text-foreground sm:text-7xl lg:text-[5.25rem]">
+              {profile.name}
             </h1>
 
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">
-              I build full-stack web applications — React/Next.js frontends, Node.js APIs, and the
-              databases behind them — with particular attention to authentication, authorization, and
-              the access-control mistakes that quietly leak one user&rsquo;s data to another. Currently a
-              Junior Software Developer at <span className="text-foreground">Bharatron Technologies</span>{" "}
-              in Mumbai, building fintech products — a UPI payments admin panel and a bilingual fintech
-              website — and open to select freelance or contract projects alongside that role.
+            <p className="display mt-5 max-w-2xl text-2xl font-semibold leading-snug text-foreground sm:text-3xl">
+              Building <span className="text-accent">fintech</span> and production web apps with React,
+              Next.js, TypeScript and Node.js.
             </p>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
-              Every backend feature I shipped kept raising the same question:{" "}
-              <em className="text-foreground">
-                who is allowed to do this, and what happens if they aren&rsquo;t?
-              </em>{" "}
-              That&rsquo;s why I built AegisFlow from scratch — a detection and response pipeline with
-              real tests, a real audit trail, and documented limitations.
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              Junior Software Developer at{" "}
+              <span className="text-foreground">Bharatron Technologies</span>. I built a bilingual
+              (English/Hindi) fintech website on my own that scores 100 for Lighthouse Accessibility,
+              Best Practices and SEO, built five modules and the shared design system of a UPI payments
+              admin panel, and fixed
+              live production issues on e-commerce and ride-booking platforms.
             </p>
 
-            <motion.div {...fadeUp(0.15)} className="mt-10 flex flex-wrap items-center gap-3">
-              <Button href="#contact">
-                <CalendarDays size={15} aria-hidden="true" />
-                Book a call
+            <motion.div {...fadeUp(0.15)} className="mt-9 flex flex-wrap items-center gap-3">
+              <Button href="/resume/pdf" external>
+                <Download size={15} aria-hidden="true" />
+                Download CV
               </Button>
-              <Button href="#projects" variant="secondary">
-                View Projects
-                <ArrowRight size={15} aria-hidden="true" />
+              <Button href={profile.linkedin} external variant="secondary">
+                <LinkedinIcon size={15} />
+                Connect on LinkedIn
               </Button>
-              <Button href={profile.github} external variant="ghost">
-                <GithubIcon size={15} />
-                GitHub
+              <Button href="#experience" variant="ghost">
+                View experience
+                <ArrowDown size={15} aria-hidden="true" />
               </Button>
             </motion.div>
           </div>
 
-          <motion.div {...fadeUp(0.25)} className="min-w-0">
-            <RequestTrace />
-          </motion.div>
+          <motion.aside
+            {...fadeUp(0.2)}
+            aria-label="At a glance"
+            className="min-w-0 rounded-3xl border border-border-strong bg-background-elevated p-6 sm:p-7"
+          >
+            <p className="mono text-[11px] uppercase tracking-[0.18em] text-muted-dim">At a glance</p>
+            <dl className="mt-5 space-y-4">
+              <div>
+                <dt className="sr-only">Current role</dt>
+                <dd>
+                  <span className="block text-base font-semibold text-foreground">{currentRole.title}</span>
+                  <span className="block text-sm text-muted">
+                    {currentRole.company} · {currentRole.dateRange}
+                  </span>
+                </dd>
+              </div>
+              {glance.map((row) => (
+                <div key={row.label} className="grid grid-cols-[5.5rem_1fr] gap-3 border-t border-border pt-4">
+                  <dt className="mono text-[11px] uppercase tracking-wider text-muted-dim">{row.label}</dt>
+                  <dd className="text-sm leading-relaxed text-foreground">{row.value}</dd>
+                </div>
+              ))}
+              <div className="grid grid-cols-[5.5rem_1fr] gap-3 border-t border-border pt-4">
+                <dt className="mono text-[11px] uppercase tracking-wider text-muted-dim">Education</dt>
+                <dd className="text-sm leading-relaxed text-foreground">B.Sc. Information Technology, 2026</dd>
+              </div>
+            </dl>
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-5 text-sm">
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-muted hover:text-foreground"
+              >
+                <GithubIcon size={14} />
+                <span className="link-grow">github.com/{profile.githubUser}</span>
+              </a>
+              <a
+                href={`mailto:${profile.email}`}
+                className="link-grow text-muted hover:text-foreground"
+              >
+                {profile.email}
+              </a>
+            </div>
+          </motion.aside>
         </div>
 
         <motion.dl
           {...fadeUp(0.3)}
-          className="mt-20 grid grid-cols-2 border-y border-border sm:grid-cols-4"
+          className="mt-16 grid grid-cols-2 border-y border-border sm:grid-cols-4"
         >
           {stats(monthsOfExperience).map((stat, i) => (
             <div
@@ -115,19 +152,6 @@ export function Hero({ monthsOfExperience }: { monthsOfExperience: number }) {
             </div>
           ))}
         </motion.dl>
-
-        <motion.p
-          {...fadeUp(0.35)}
-          className="mono mt-6 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-dim"
-        >
-          <span className="text-muted">core stack</span>
-          {coreTech.map((tech, i) => (
-            <span key={tech}>
-              {tech}
-              {i < coreTech.length - 1 ? <span className="ml-3 text-border-strong">/</span> : null}
-            </span>
-          ))}
-        </motion.p>
       </Container>
     </section>
   );

@@ -5,6 +5,7 @@ import { Database, LayoutDashboard, Server, ShieldHalf, Users } from "lucide-rea
 import { SubsectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { Badge } from "@/components/ui/badge";
+import { RequestTrace } from "@/components/request-trace";
 
 const pipeline = [
   { label: "Normalize", detail: "Request shape" },
@@ -83,10 +84,21 @@ export function Architecture() {
           <Badge variant="risk" className="border-risk-high/40 text-risk-high">HIGH (50–74)</Badge>
           <Badge variant="risk" className="border-risk-critical/40 text-risk-critical">CRITICAL (75–100)</Badge>
         </Reveal>
-        <p className="mt-3 text-sm text-muted-dim">
-          Risk levels map directly to the response decision — documented, not learned, and never claimed
-          to be a calibrated probability of maliciousness.
-        </p>
+<div className="mt-10 grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+          <div>
+            <p className="text-sm leading-relaxed text-muted sm:text-base">
+              Risk levels map directly to the response decision — documented, not learned, and never
+              claimed to be a calibrated probability of maliciousness.
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              The trace alongside replays sample requests through the same six stages: each one is
+              scored 0–100, then allowed, monitored, challenged or blocked.
+            </p>
+          </div>
+          <Reveal delay={0.08}>
+            <RequestTrace />
+          </Reveal>
+        </div>
     </div>
   );
 }

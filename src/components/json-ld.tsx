@@ -1,4 +1,4 @@
-import { profile, experience } from "@/lib/data";
+import { profile, experience, education } from "@/lib/data";
 import { siteConfig, siteUrl } from "@/lib/site";
 
 // Person structured data — every field here is already established
@@ -19,17 +19,28 @@ export function JsonLd() {
       name: currentRole.company,
     },
     sameAs: [profile.github, profile.linkedin],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Mumbai",
+      addressRegion: "Maharashtra",
+      addressCountry: "IN",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: education[0].institution,
+    },
     knowsAbout: [
-      "Application Security",
-      "API Security",
-      "Authentication and Authorization",
-      "JWT",
-      "Role-Based Access Control",
-      "Full-Stack Development",
       "React",
-      "Node.js",
+      "Next.js",
       "TypeScript",
-      "Python",
+      "Node.js",
+      "Fintech",
+      "UPI payments",
+      "Web accessibility (WCAG)",
+      "Technical SEO",
+      "Frontend testing",
+      "Authentication and Authorization",
+      "API Security",
     ],
     description: siteConfig.description,
   };

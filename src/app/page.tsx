@@ -1,24 +1,22 @@
 import { Hero } from "@/components/sections/hero";
-import { Services } from "@/components/sections/services";
-import { Work } from "@/components/sections/work";
-import { Security } from "@/components/sections/security";
-import { Process } from "@/components/sections/process";
 import { Experience } from "@/components/sections/experience";
+import { Work } from "@/components/sections/work";
 import { Skills } from "@/components/sections/skills";
+import { Education } from "@/components/sections/education";
 import { Contact } from "@/components/sections/contact";
+import { MobileCvButton } from "@/components/mobile-cv-button";
 import { getMonthsOfExperience } from "@/lib/data";
 
 export default function Home() {
   return (
     <>
       <Hero monthsOfExperience={getMonthsOfExperience()} />
-      <Services />
-      <Work />
-      <Security />
-      <Process />
       <Experience />
+      <Work />
       <Skills />
+      <Education />
       <Contact />
+      <MobileCvButton />
     </>
   );
 }

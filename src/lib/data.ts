@@ -5,7 +5,7 @@
 
 export const profile = {
   name: "Sapna Kumari",
-  headline: "Full-Stack Developer · Fintech & Secure Web Applications",
+  headline: "Junior Software Developer · React, Next.js & TypeScript · Fintech",
   github: "https://github.com/simghsp",
   githubUser: "simghsp",
   email: "sapnasinghsp01@gmail.com",
@@ -504,41 +504,60 @@ export const skills: SkillCategory[] = [
   },
 ];
 
-export type RoadmapStage = {
-  title: string;
-  detail: string;
-  status: "practiced" | "current" | "next";
-};
-
-export const roadmap: RoadmapStage[] = [
-  {
-    title: "Full-Stack Application Development",
-    detail: "React/Next.js frontends, Node.js/Express APIs, relational and document databases.",
-    status: "practiced",
-  },
-  {
-    title: "Authentication, Authorization & API Security",
-    detail: "JWT auth, RBAC, ownership-based access control, input validation, secure password storage — shipped in AegisFlow and JobBoard.",
-    status: "practiced",
-  },
-  {
-    title: "Application Security Engineering",
-    detail: "WAF rule design, risk scoring, behavioral detection, and secure-by-default backend architecture — the core of AegisFlow.",
-    status: "current",
-  },
-  {
-    title: "Vulnerability Research & Security Testing",
-    detail: "Structured threat modeling, deeper attack-simulation testing, and formal security testing methodology.",
-    status: "next",
-  },
-];
-
 export const learning = {
   title: "CodSoft Python Programming Internship",
   detail:
     "Project-based virtual internship: five self-contained Python programs (To-Do list, calculator, password generator, Rock-Paper-Scissors, contact book) covering core programming and CLI application structure.",
   github: "https://github.com/simghsp/CODSOFT",
 };
+
+// Smaller earlier builds listed on the CV. No public repos, so they're kept
+// out of `projects` (which must link to GitHub) and shown as one-liners.
+export type EarlierProject = {
+  name: string;
+  kind: string;
+  dateRange: string;
+  detail: string;
+  stack: string[];
+};
+
+export const earlierProjects: EarlierProject[] = [
+  {
+    name: "Unniyarcha",
+    kind: "Jewellery website",
+    dateRange: "May 2025 – Jul 2025",
+    detail: "Built REST APIs and backend logic with Node.js, Express.js and MongoDB for dynamic content.",
+    stack: ["MongoDB", "Express.js", "React", "Node.js"],
+  },
+  {
+    name: "Bookstores",
+    kind: "Full-stack bookstore app",
+    dateRange: "Apr 2024 – May 2024",
+    detail: "Built backend APIs and secure authentication for book listings, users and orders.",
+    stack: ["MongoDB", "Express.js", "React", "Node.js"],
+  },
+];
+
+export type EducationEntry = {
+  qualification: string;
+  institution: string;
+  dateRange: string;
+  location?: string;
+};
+
+export const education: EducationEntry[] = [
+  {
+    qualification: "B.Sc. Information Technology",
+    institution: "Vivekanand Education Society's College of Arts, Science and Commerce (Autonomous)",
+    dateRange: "2023 – 2026",
+    location: "Mumbai, Maharashtra",
+  },
+  {
+    qualification: "HSC (2022) & SSC (2020)",
+    institution: "Jawahar Navodaya Vidyalaya, Vaishali",
+    dateRange: "2019 – 2022",
+  },
+];
 
 export type Certificate = {
   title: string;
@@ -562,95 +581,10 @@ export const certificates: Certificate[] = [
   },
 ];
 
-export type Service = {
-  title: string;
-  description: string;
-  goodFor: string;
-};
-
-// Every service maps directly to something already shipped in a project
-// above — nothing listed here without working code behind it.
-export const services: Service[] = [
-  {
-    title: "Full-Stack Web Application Development",
-    description:
-      "Complete web applications — frontend, backend, and database — using React, Next.js, Node.js, and Express or Fastify.",
-    goodFor: "New products, internal tools, or rebuilding an existing app on a more maintainable stack.",
-  },
-  {
-    title: "Backend & API Development",
-    description:
-      "REST APIs with proper input validation, structured error handling, and middleware, built on Node.js with Express or Fastify, backed by PostgreSQL or MongoDB.",
-    goodFor: "Products that need a reliable backend for a frontend, mobile app, or third-party integration.",
-  },
-  {
-    title: "Authentication & Authorization",
-    description:
-      "JWT-based auth, role-based access control, and ownership-scoped authorization — the access-control layer that keeps one user's data from leaking to another.",
-    goodFor: "Any application with user accounts, multiple roles, or data that needs to stay scoped per user or organization.",
-  },
-  {
-    title: "Security-Conscious Application Development",
-    description:
-      "Input validation, secure password storage, audit logging, and defense against access-control and injection vulnerabilities — the kind of gaps that let one user see another's data or let malicious input reach the database — built in from the start rather than added later.",
-    goodFor: "Applications handling user data or anything where an access-control mistake would be costly.",
-  },
-  {
-    title: "React / TypeScript Frontend Development",
-    description: "Type-safe, component-based frontends with React, Next.js, and Tailwind CSS.",
-    goodFor: "Dashboards, admin panels, and customer-facing web apps that need to stay maintainable as they grow.",
-  },
-  {
-    title: "Admin & Operations Dashboards",
-    description:
-      "Internal dashboards for teams that need visibility into what an application is actually doing — built with real role-gating, not just a UI wrapped around a database (as shipped in AegisFlow's SOC dashboard).",
-    goodFor: "Internal tools, ops consoles, or any product that needs a separate, permission-gated view for staff or admins.",
-  },
-  {
-    title: "Performance Optimization",
-    description:
-      "Diagnosing why a page actually loads slowly — render-blocking scripts, hydration delays, oversized assets — and fixing the real bottleneck instead of guessing.",
-    goodFor: "Existing sites or apps with slow page loads or a poor Core Web Vitals / Lighthouse score.",
-  },
-];
-
-export type ProcessStep = {
-  title: string;
-  detail: string;
-};
-
-export const process: ProcessStep[] = [
-  {
-    title: "Discovery",
-    detail: "Understand the problem, the users, and what success actually looks like before writing any code.",
-  },
-  {
-    title: "Planning",
-    detail: "Define scope, data model, and architecture — including the trust boundaries, not just the feature list.",
-  },
-  {
-    title: "Development",
-    detail: "Build in small, reviewable increments, with input validation and access control as part of each feature, not an afterthought.",
-  },
-  {
-    title: "Testing",
-    detail: "Automated tests where they matter most — auth flows, access control, core logic — plus manual verification of the real user path.",
-  },
-  {
-    title: "Deployment",
-    detail: "Ship with CI, environment-based configuration, and security headers in place from day one.",
-  },
-  {
-    title: "Support",
-    detail: "Available for fixes and follow-up questions after delivery — not a handoff into silence.",
-  },
-];
-
 export const nav = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#projects" },
-  { label: "Security", href: "#security" },
   { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];

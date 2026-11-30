@@ -12,7 +12,7 @@ export function Footer() {
             sapna<span className="text-accent">.</span>kumari
           </p>
           <p className="mt-1 text-sm text-muted-dim">
-            Full-stack development, backend engineering, and a security-first mindset.
+            Junior Software Developer · React, Next.js & TypeScript · Fintech · Mumbai
           </p>
         </div>
 

@@ -63,12 +63,12 @@ export function RequestTrace() {
     const n = tick - i;
     return { key: n, event: samples[((n % samples.length) + samples.length) % samples.length] };
   });
-  // Blocks among every sample shown so far (index 0 … tick).
-  const blocksPerCycle = samples.filter((s) => s.decision === "BLOCK").length;
-  const seen = tick + 1;
-  const blocked =
-    Math.floor(seen / samples.length) * blocksPerCycle +
-    samples.slice(0, seen % samples.length).filter((s) => s.decision === "BLOCK").length;
+  // Blocks among every row shown so far: the initial screen shows samples
+  // -(VISIBLE-1) … 0, and each tick adds one more.
+  let blocked = 0;
+  for (let n = -(VISIBLE - 1); n <= tick; n++) {
+    if (samples[((n % samples.length) + samples.length) % samples.length].decision === "BLOCK") blocked++;
+  }
 
   return (
     <div

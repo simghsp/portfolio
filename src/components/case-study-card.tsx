@@ -65,7 +65,7 @@ export function CaseStudyCard({
           className={cn(
             "mt-1 inline-flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-300",
             open
-              ? "rotate-180 border-accent bg-accent text-white"
+              ? "rotate-180 border-accent-button bg-accent-button text-white"
               : "border-border-strong text-muted group-hover:border-accent group-hover:text-accent"
           )}
           aria-hidden="true"

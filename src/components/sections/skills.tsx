@@ -5,13 +5,13 @@ import { skills } from "@/lib/data";
 
 export function Skills() {
   return (
-    <section id="skills" className="border-t border-border py-24 sm:py-32" aria-label="Technical skills">
+    <section id="skills" className="scroll-mt-20 border-t border-border py-20 sm:py-28" aria-label="Technical skills">
       <Container>
         <Reveal>
           <SectionHeading
             kicker="Skills"
             title="What I actually know how to use"
-            description="Organized by category, not percentages — every item here has shipped in at least one of the projects above."
+            description="Organized by category, not percentages — used in production at work or in the projects above."
           />
         </Reveal>
 

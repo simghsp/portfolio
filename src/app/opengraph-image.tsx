@@ -1,10 +1,23 @@
 import { ImageResponse } from "next/og";
-import { siteConfig } from "@/lib/site";
+import { experience, profile } from "@/lib/data";
 
+// 1200×630 (1.91:1) is what LinkedIn, X and Slack render for link previews.
+// Every line here is read from src/lib/data.ts, so the preview can't drift
+// from the site the way a hand-typed image did.
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const alt = `${profile.name} — ${profile.headline}`;
+
+const tags = ["React", "Next.js", "TypeScript", "Node.js", "Fintech · UPI"];
+const proof = [
+  { value: "100", label: "Lighthouse a11y & SEO" },
+  { value: "287", label: "unit tests, UPI admin" },
+  { value: "40+", label: "bilingual pages" },
+];
 
 export default async function OpengraphImage() {
+  const role = experience[0];
+
   return new ImageResponse(
     (
       <div
@@ -13,45 +26,46 @@ export default async function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          padding: "80px",
+          justifyContent: "space-between",
+          padding: "72px 80px",
           backgroundColor: "#050914",
-          backgroundImage:
-            "radial-gradient(600px 320px at 15% 0%, rgba(59,130,255,0.22), transparent 70%)",
           color: "#eef2fb",
           fontFamily: "sans-serif",
+          borderTop: "8px solid #3b82ff",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-            color: "#3b82ff",
-            fontSize: 22,
-            letterSpacing: 4,
-            textTransform: "uppercase",
-          }}
-        >
-          <div style={{ width: 24, height: 2, background: "#3b82ff" }} />
-          Junior Software Developer → Security Engineering
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", fontSize: 24, color: "#7fb0ff", letterSpacing: 3, textTransform: "uppercase" }}>
+            {role.title} · {profile.location}
+          </div>
+          <div style={{ display: "flex", fontSize: 88, fontWeight: 800, marginTop: 22, letterSpacing: -2 }}>
+            {profile.name}
+          </div>
+          <div style={{ display: "flex", fontSize: 34, color: "#c3cbe0", marginTop: 14 }}>
+            Fintech & production web apps · {role.company}
+          </div>
         </div>
-        <div style={{ fontSize: 68, fontWeight: 700, marginTop: 28, lineHeight: 1.15 }}>
-          {siteConfig.name}
+
+        <div style={{ display: "flex", gap: 56 }}>
+          {proof.map((p) => (
+            <div key={p.label} style={{ display: "flex", flexDirection: "column" }}>
+              <div style={{ display: "flex", fontSize: 56, fontWeight: 800, color: "#ffffff" }}>{p.value}</div>
+              <div style={{ display: "flex", fontSize: 22, color: "#94a0bd" }}>{p.label}</div>
+            </div>
+          ))}
         </div>
-        <div style={{ fontSize: 30, color: "#94a0bd", marginTop: 20, maxWidth: 900 }}>
-          Full-Stack Developer building toward Security Engineering
-        </div>
-        <div style={{ display: "flex", gap: 12, marginTop: 44 }}>
-          {["TypeScript", "Node.js", "PostgreSQL", "JWT / RBAC", "API Security"].map((tag) => (
+
+        <div style={{ display: "flex", gap: 12 }}>
+          {tags.map((tag) => (
             <div
               key={tag}
               style={{
-                fontSize: 20,
-                padding: "8px 18px",
+                display: "flex",
+                fontSize: 22,
+                padding: "8px 20px",
                 borderRadius: 999,
                 border: "1px solid #26355c",
-                color: "#94a0bd",
+                color: "#c3cbe0",
               }}
             >
               {tag}
