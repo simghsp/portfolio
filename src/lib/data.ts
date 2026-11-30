@@ -11,23 +11,11 @@ export const profile = {
   email: "sapnasinghsp01@gmail.com",
   linkedin: "https://www.linkedin.com/in/sapna-singh-26a07a244/",
   location: "Mumbai, Maharashtra",
-  // Shared by /resume, /resume/ats and both PDFs — taken from the CV.
-  summary:
-    "Junior Software Developer at Bharatron Technologies building production web applications with React, Next.js, TypeScript and Node.js. Built a bilingual (English/Hindi) fintech website on my own that scores 100 for Lighthouse Accessibility, Best Practices and SEO, and fixed live production issues on e-commerce and ride-booking platforms. B.Sc IT graduate with hands-on fintech experience (UPI, AEPS, DMT, BBPS, Payin, Payout) and a focus on accessible, secure and well-tested code.",
+  // The CV recruiters download — the same file sent with applications.
+  // Lives in /public; /resume and the old generated-PDF URLs redirect here.
+  cv: "/Sapna_Kumari_CV.pdf",
   education:
     "B.Sc. Information Technology (2023–2026), Vivekanand Education Society's College of Arts, Science and Commerce (Autonomous), Mumbai",
-  // One-line scan strip for the resume, under the name/headline — every
-  // term here is directly backed by a project below, not aspirational.
-  coreCompetencies: [
-    "Fintech & Payments (UPI, AEPS, DMT, BBPS)",
-    "Application Security",
-    "API Security (OWASP Top 10)",
-    "Authentication & Authorization (JWT/RBAC)",
-    "Secure Backend Architecture",
-    "Full-Stack Development (React, Next.js, Node.js)",
-    "Testing (Vitest, React Testing Library, Playwright)",
-    "Accessibility (WCAG AA) & Technical SEO",
-  ],
 };
 
 export type ExperienceEntry = {
@@ -163,10 +151,6 @@ export type Project = {
   tech: string[];
   security: string[];
   contribution: string;
-  // Tight, resume-appropriate bullets — same underlying facts as `security`
-  // and `contribution` above, rewritten as accomplishment statements
-  // instead of narrative prose. Used by /resume and /resume/pdf.
-  resumeBullets: string[];
   // What actually exists at the end of the build — a capability claim, not
   // a business metric. No invented numbers (users, revenue, uptime %).
   result: string;
@@ -214,12 +198,6 @@ export const projects: Project[] = [
     ],
     contribution:
       "Designed and built the full monorepo solo: the detection/behavior/risk/correlation/response pipeline, the Prisma schema and repositories, the Fastify APIs, the React SOC dashboard, and 113 automated tests (unit, WAF, live integration, live attack-simulation).",
-    resumeBullets: [
-      "Architected and built a full-stack API security gateway (TypeScript, Fastify, React) with an 8-family WAF rule engine covering OWASP Top 10 attack classes (SQLi, XSS, command injection, path traversal) plus behavioral anomaly detection and 0–100 explainable risk scoring",
-      "Engineered a dual-trust-domain JWT authentication system separating analyst and end-user sessions, enforcing RBAC server-side on every write endpoint rather than trusting client-side UI checks",
-      "Defended against IDOR and user-enumeration attacks by design, via object-level authorization checks and timing-safe login comparisons",
-      "Validated the full detection pipeline with 113 automated tests (unit, WAF, live integration, attack-simulation) and built a React SOC dashboard reading live from a PostgreSQL audit trail",
-    ],
     result:
       "A fully working platform, not a mockup: a live WAF blocking real attack patterns, explainable risk scoring, and a SOC dashboard reading from a real audit trail — validated by 113 automated tests rather than claimed.",
     github: "https://github.com/simghsp/aegisflow-security-platform",
@@ -253,11 +231,6 @@ export const projects: Project[] = [
     ],
     contribution:
       "Built both the client and server: role-based dashboards, the JWT auth flow, the resume upload pipeline, and the ownership checks that keep employers scoped to their own job postings.",
-    resumeBullets: [
-      "Delivered a full-stack MERN job board with JWT authentication and role-based access control for candidate and employer accounts",
-      "Implemented ownership-scoped authorization defending against broken-object-level-authorization (IDOR) — every applications query is scoped to the authenticated employer's own postings",
-      "Built a resume-upload pipeline with server-side file-type/size validation and bcrypt-hashed password storage",
-    ],
     result:
       "A working job board where an employer account can never see another employer's applicants or candidate data — the access-control boundary is enforced by design, not by convention.",
     github: "https://github.com/simghsp/jobBoard",
@@ -285,10 +258,6 @@ export const projects: Project[] = [
     ],
     contribution:
       "Built the full stack end to end. This project predates the auth/RBAC work in AegisFlow and JobBoard — it's included deliberately as the foundational full-stack rep, not a security showcase.",
-    resumeBullets: [
-      "Developed a full-stack MERN expense tracker with a REST API and real-time MongoDB Atlas persistence",
-      "Established CRUD operations for user registration and expense logging, using environment-based configuration to keep credentials out of source control",
-    ],
     result:
       "A working expense tracker with real-time, cloud-synced persistence — the foundational full-stack build the later security-focused projects are built on top of.",
     github: "https://github.com/simghsp/Expense-Manager-MERN",
@@ -321,10 +290,6 @@ export const securityLab: Project[] = [
     ],
     contribution:
       "Built solo as a self-contained, standard-library-only exercise in password security fundamentals — deliberately no web framework, database, or third-party dependency.",
-    resumeBullets: [
-      "Created an offline Python/Tkinter password auditing tool implementing leetspeak-aware pattern matching to defeat naive substitution bypasses in dictionary-attack defenses",
-      "Generated cryptographically secure (CSPRNG) replacement passwords using Python's secrets module instead of the non-cryptographic random module",
-    ],
     result:
       "A working, offline password-auditing tool that demonstrates practical cryptographic and pattern-detection concepts end to end, not just in theory.",
     github: "https://github.com/simghsp/password-strength-checker",
@@ -503,13 +468,6 @@ export const skills: SkillCategory[] = [
     ],
   },
 ];
-
-export const learning = {
-  title: "CodSoft Python Programming Internship",
-  detail:
-    "Project-based virtual internship: five self-contained Python programs (To-Do list, calculator, password generator, Rock-Paper-Scissors, contact book) covering core programming and CLI application structure.",
-  github: "https://github.com/simghsp/CODSOFT",
-};
 
 // Smaller earlier builds listed on the CV. No public repos, so they're kept
 // out of `projects` (which must link to GitHub) and shown as one-liners.

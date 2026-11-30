@@ -11,20 +11,19 @@ that content is generated from.
 
 ## What's on the site
 
-- **Home** (`/`) — hero, work experience, security mindset, featured
+- **Home** (`/`) — hero, work experience (Bharatron projects), personal
   projects (with live "updated N ago" data pulled from the GitHub API),
-  security case studies, a security research lab, skills, and contact.
-- **Resume** (`/resume`) — a two-column recruiter-facing summary, plus a
-  downloadable PDF generated server-side with `@react-pdf/renderer`.
-- **ATS resume** (`/resume/ats`) — a deliberately plain, single-column
-  variant for pasting into job applications or ATS uploads, since the
-  polished two-column layout can parse out of order in some tracking
-  systems.
+  AegisFlow's architecture and security case studies, skills, education &
+  certificates, and contact.
+- **CV** (`/Sapna_Kumari_CV.pdf`) — the actual CV file, served from
+  `public/`. To update it, replace that file (keep the name). The old
+  `/resume`, `/resume/ats` and generated-PDF URLs redirect to it
+  (see `next.config.ts`).
 
 ## Stack
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion ·
-`@react-pdf/renderer` · Zod · React Hook Form · Resend (contact form email)
+Zod · React Hook Form · Resend (contact form email)
 
 Deployed on Vercel; CI runs lint, a data-integrity check, and a build on
 every push via GitHub Actions.
@@ -67,7 +66,8 @@ src/
                           anything real changes
     github.ts            Live GitHub repo activity fetch, with a graceful
                           fallback if the API is unreachable
-    resume-pdf*.tsx       @react-pdf/renderer document definitions
+public/
+  Sapna_Kumari_CV.pdf     The downloadable CV
 scripts/
   check-data-integrity.ts Structural validation, run in CI
 ```

@@ -84,7 +84,7 @@ export function Nav() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Button href="/resume" variant="ghost" size="sm">
+          <Button href={profile.cv} external variant="ghost" size="sm">
             <FileText size={15} aria-hidden="true" />
             Resume
           </Button>
@@ -130,7 +130,7 @@ export function Nav() {
               </a>
             ))}
             <div className="mt-3 flex gap-3 px-3">
-              <Button href="/resume" variant="secondary" size="sm" className="flex-1">
+              <Button href={profile.cv} external variant="secondary" size="sm" className="flex-1">
                 Resume
               </Button>
               <Button href={profile.linkedin} external variant="secondary" size="sm" className="flex-1">

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Download } from "lucide-react";
+import { profile } from "@/lib/data";
 
 // Phones only: once the Hero's own "Download CV" button has scrolled away,
 // keep a way to grab the CV within thumb reach.
@@ -16,7 +17,7 @@ export function MobileCvButton() {
     <AnimatePresence>
       {visible ? (
         <motion.a
-          href="/resume/pdf"
+          href={profile.cv}
           target="_blank"
           rel="noopener noreferrer"
           initial={{ opacity: 0, y: 16 }}

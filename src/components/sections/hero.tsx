@@ -76,7 +76,7 @@ export function Hero({ monthsOfExperience }: { monthsOfExperience: number }) {
             </p>
 
             <motion.div {...fadeUp(0.15)} className="mt-9 flex flex-wrap items-center gap-3">
-              <Button href="/resume/pdf" external>
+              <Button href={profile.cv} external>
                 <Download size={15} aria-hidden="true" />
                 Download CV
               </Button>

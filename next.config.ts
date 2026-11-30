@@ -32,8 +32,18 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
+// The site used to generate its own resume pages and PDFs. They were replaced
+// by the real CV file (public/Sapna_Kumari_CV.pdf); these keep any old links —
+// e.g. ones already shared on LinkedIn — working. Temporary (307) so they can
+// be changed later without browsers caching them forever.
+const cvPath = "/Sapna_Kumari_CV.pdf";
+const oldResumePaths = ["/resume", "/resume/pdf", "/resume/ats", "/resume/ats/pdf"];
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  async redirects() {
+    return oldResumePaths.map((source) => ({ source, destination: cvPath, permanent: false }));
+  },
   async headers() {
     return [
       {
