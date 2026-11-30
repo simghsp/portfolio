@@ -53,7 +53,7 @@ export function Footer() {
         </div>
       </Container>
       <div className="mx-auto w-full max-w-6xl overflow-hidden px-5 sm:px-8" aria-hidden="true">
-        <p className="display translate-y-[18%] text-center text-[17vw] leading-none font-extrabold text-surface-hover select-none lg:text-[11.5rem]">
+        <p className="display translate-y-[18%] whitespace-nowrap text-center text-[12.5vw] leading-none font-extrabold text-surface-hover select-none lg:text-[9.5rem]">
           sapna kumari
         </p>
       </div>
