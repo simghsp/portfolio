@@ -41,8 +41,12 @@ export function Hero({ monthsOfExperience }: { monthsOfExperience: number }) {
           hydration — measured at a ~2.5s render delay in Lighthouse. Only the
           secondary content below animates in.
         */}
+        {/*
+          One grid, reordered with CSS: phones show intro → stats → card (proof
+          before detail); desktop keeps intro | card on top, stats full-width below.
+        */}
         <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
-          <div className="min-w-0">
+          <div className="order-1 min-w-0">
             <p className="mono mb-6 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] uppercase tracking-[0.18em] text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
               {currentRole.title}
@@ -90,7 +94,7 @@ export function Hero({ monthsOfExperience }: { monthsOfExperience: number }) {
           <motion.aside
             {...fadeUp(0.2)}
             aria-label="At a glance"
-            className="min-w-0 rounded-3xl border border-border-strong bg-background-elevated p-6 sm:p-7"
+            className="order-3 min-w-0 rounded-3xl border border-border-strong bg-background-elevated p-6 sm:p-7 lg:order-2"
           >
             <p className="mono text-[11px] uppercase tracking-[0.18em] text-muted-dim">At a glance</p>
             <dl className="mt-5 space-y-4">
@@ -132,26 +136,27 @@ export function Hero({ monthsOfExperience }: { monthsOfExperience: number }) {
               </a>
             </div>
           </motion.aside>
+
+          <motion.dl
+            {...fadeUp(0.3)}
+            className="order-2 grid grid-cols-2 border-y border-border sm:grid-cols-4 lg:order-3 lg:col-span-2 lg:mt-2"
+          >
+            {stats(monthsOfExperience).map((stat, i) => (
+              <div
+                key={stat.label}
+                className={`group flex flex-col py-6 pr-4 sm:py-8 ${i > 0 ? "sm:border-l sm:border-border sm:pl-6" : ""} ${i % 2 === 1 ? "border-l border-border pl-4 sm:pl-6" : ""} ${i > 1 ? "border-t border-border sm:border-t-0" : ""}`}
+              >
+                <dt className="mono order-2 mt-2 text-[11px] uppercase leading-snug tracking-wider text-muted-dim">
+                  {stat.label}
+                </dt>
+                <dd className="display order-1 text-4xl font-bold text-foreground transition-colors group-hover:text-accent sm:text-5xl">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
 
-        <motion.dl
-          {...fadeUp(0.3)}
-          className="mt-16 grid grid-cols-2 border-y border-border sm:grid-cols-4"
-        >
-          {stats(monthsOfExperience).map((stat, i) => (
-            <div
-              key={stat.label}
-              className={`group flex flex-col py-6 pr-4 sm:py-8 ${i > 0 ? "sm:border-l sm:border-border sm:pl-6" : ""} ${i % 2 === 1 ? "border-l border-border pl-4 sm:pl-6" : ""} ${i > 1 ? "border-t border-border sm:border-t-0" : ""}`}
-            >
-              <dt className="mono order-2 mt-2 text-[11px] uppercase leading-snug tracking-wider text-muted-dim">
-                {stat.label}
-              </dt>
-              <dd className="display order-1 text-4xl font-bold text-foreground transition-colors group-hover:text-accent sm:text-5xl">
-                {stat.value}
-              </dd>
-            </div>
-          ))}
-        </motion.dl>
       </Container>
     </section>
   );
